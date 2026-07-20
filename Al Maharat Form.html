@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Maharat Employee Form</title>
+    <style>
+        body { font-family: 'Times New Roman', Times, serif; padding: 10px; background-color: #f9f9f9; color: #333; }
+        .form-container { background: white; padding: 25px; border-radius: 4px; box-shadow: 0px 2px 5px rgba(0,0,0,0.05); max-width: 550px; margin: 10px auto; border-top: 5px solid #0a2f5c; }
+        h2.form-title { text-align: center; color: #0a2f5c; margin: 15px 0 25px 0; font-size: 24px; text-transform: uppercase; letter-spacing: 1px;}
+        .arabic-form-title { font-size: 20px; font-weight: normal; color: #333; display: block; margin-top: 5px;}
+        .section-title { background: #0a2f5c; padding: 10px; font-weight: bold; margin-top: 25px; border-radius: 2px; color: white; text-transform: uppercase; letter-spacing: 1px; font-size: 14px;}
+        label { font-weight: bold; display: block; margin-top: 15px; margin-bottom: 5px; font-size: 14px; color: #0a2f5c; }
+        .arabic-text { color: #555; font-weight: normal; font-size: 13px; display: block; margin-top: 2px; }
+        input[type="text"], input[type="tel"], input[type="email"], input[type="date"] { 
+            width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #aaa; border-radius: 2px; font-size: 16px; margin-top: 4px; font-family: Arial, sans-serif;
+        }
+        button { background-color: #f1f1f1; color: #333; border: 1px solid #ccc; padding: 15px; width: 100%; border-radius: 2px; font-size: 18px; font-weight: bold; margin-top: 30px; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+        button:hover { background-color: #e6e6e6; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    
+    <!-- Simplified Official Header -->
+    <h2 class="form-title">AL MAHARAT EMPLOYEE FORM</h2>
+    
+    <form onsubmit="event.preventDefault(); sendToWhatsApp();">
+        
+        <!-- Contact Information -->
+        <div class="section-title">Contact Details</div>
+        
+        <label>Mobile Number (Local QATAR):
+        </label>
+        <input type="tel" id="mobile_local" required placeholder="e.g. 5087xxxx">
+
+        <label>Mobile Number (Home Country):
+        </label>
+        <input type="tel" id="mobile_home" required placeholder="e.g. +91 / +92...">
+
+        <label>Address (Home Country):
+        </label>
+        <input type="text" id="address_home" required placeholder="City, State, Country">
+
+        <label>Personal Email:
+        </label>
+        <input type="email" id="email" placeholder="name@example.com">
+
+        <!-- Employment Information -->
+        <div class="section-title">Employment</div>
+
+        <label>Joining Date:
+        </label>
+        <input type="date" id="joining_date" required>
+
+        <!-- Emergency Contact Information -->
+        <div class="section-title">Emergency Contact</div>
+
+        <label>Emergency Contact Name:
+        </label>
+        <input type="text" id="emergency_name" required>
+
+        <label>Emergency Contact Relation:
+        </label>
+        <input type="text" id="emergency_relation" required placeholder="e.g. Brother, Wife, Father">
+
+        <label>Emergency Contact Mobile:
+        </label>
+        <input type="tel" id="emergency_mobile" required>
+
+        <button type="submit">Submit Details</button>
+    </form>
+</div>
+
+<script>
+function sendToWhatsApp() {
+    const myPhoneNumber = "97450876660"; 
+    
+    const mobileLocal = document.getElementById('mobile_local').value;
+    const mobileHome = document.getElementById('mobile_home').value;
+    const addressHome = document.getElementById('address_home').value;
+    const email = document.getElementById('email').value || "N/A";
+    const joiningDate = document.getElementById('joining_date').value;
+    const emergencyName = document.getElementById('emergency_name').value;
+    const emergencyRelation = document.getElementById('emergency_relation').value;
+    const emergencyMobile = document.getElementById('emergency_mobile').value;
+    
+    const textMessage = `📋 *AL MAHARAT EMPLOYEE FORM SUBMISSION*:%0A%0A` +
+                        `• *Mobile (Qatar):* ${encodeURIComponent(mobileLocal)}%0A` +
+                        `• *Mobile (Home):* ${encodeURIComponent(mobileHome)}%0A` +
+                        `• *Address (Home):* ${encodeURIComponent(addressHome)}%0A` +
+                        `• *Email:* ${encodeURIComponent(email)}%0A` +
+                        `• *Joining Date:* ${encodeURIComponent(joiningDate)}%0A%0A` +
+                        `🚨 *EMERGENCY CONTACT*:%0A` +
+                        `• *Name:* ${encodeURIComponent(emergencyName)}%0A` +
+                        `• *Relation:* ${encodeURIComponent(emergencyRelation)}%0A` +
+                        `• *Mobile:* ${encodeURIComponent(emergencyMobile)}`;
+    
+    window.location.href = `https://wa.me/${myPhoneNumber}?text=${textMessage}`;
+}
+</script>
+
+</body>
+</html>
